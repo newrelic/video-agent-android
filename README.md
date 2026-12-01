@@ -232,7 +232,7 @@ Before using the Video Agent, ensure you have:
 - **THEOplayer SDK** (if using `NRTHEOPlayerTracker`) — `com.theoplayer.theoplayer-sdk-android:core:11.x` 
 - **Google IMA SDK** (optional) — `androidx.media3:media3-exoplayer-ima:1.2.0` if tracking CSAI ads with ExoPlayer
 - **AWS MediaTailor** (optional) — No extra SDK needed; requires a valid MediaTailor session tracking URL
-- **Android minSdk** — API 24 (Android 7.0) or higher
+- **Android minSdk** — API 21 (Android 5.0) or higher for `NewRelicVideoCore`, `NRExoPlayerTracker`, `NRIMATracker` and `NRMediaTailorTracker`; API 24 (Android 7.0) or higher for `NRTHEOPlayerTracker`
 
 ## Modules
 
