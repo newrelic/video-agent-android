@@ -1,7 +1,6 @@
 package com.newrelic.videoagent.core.utils;
 
 import android.util.Log;
-import java.util.function.Supplier;
 
 /**
  * `NRLog` contains methods for logging.
@@ -29,7 +28,7 @@ public class NRLog {
      *
      * @param supplier Message supplier.
      */
-    public static void d(Supplier<String> supplier) {
+    public static void d(MessageSupplier supplier) {
         if (logging && minLevel == null) {
             Log.d(TAG, supplier.get());
         }
@@ -105,6 +104,14 @@ public class NRLog {
     private static boolean isLevelEnabled(NRLogLevel level) {
         NRLogLevel min = minLevel;
         return min == null || level.ordinal() >= min.ordinal();
+    }
+
+    /**
+     * Lazily builds a log message. Used instead of {@code java.util.function.Supplier},
+     * which is only available from API 24.
+     */
+    public interface MessageSupplier {
+        String get();
     }
 
     private NRLog() {}

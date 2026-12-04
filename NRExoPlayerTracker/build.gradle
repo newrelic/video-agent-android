@@ -8,7 +8,7 @@ android {
     defaultConfig {
         versionCode 6
         versionName GLOBAL_VERSION_NAME
-        minSdkVersion 24
+        minSdkVersion 21
         targetSdkVersion 34
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles "consumer-rules.pro"
@@ -38,12 +38,12 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.2.0'
     implementation 'com.google.android.material:material:1.2.1'
     implementation project(path: ':NewRelicVideoCore')
-    // Both player SDKs are compileOnly — NOT bundled in the AAR.
-    // The host app provides its own player SDK dependency:
-    //   ExoPlayer customers:  implementation 'androidx.media3:media3-exoplayer:1.2.0'
-    //   THEOplayer customers: implementation 'com.theoplayer.theoplayer-sdk-android:core:+'
-    // This keeps the AAR lean regardless of which player the customer uses.
-    compileOnly 'androidx.media3:media3-exoplayer:1.2.0'
+    // media3-exoplayer is declared (not compileOnly) so it appears in the published POM.
+    // On minSdk < 24 the host app's D8 needs AnalyticsListener / Player.Listener on the
+    // desugaring classpath to copy their default methods into NRTrackerExoPlayer; without
+    // it playback crashes with AbstractMethodError on Android 5.x/6.x. No media3 code is
+    // bundled in the AAR, and Gradle resolves to the host app's (higher) media3 version.
+    implementation 'androidx.media3:media3-exoplayer:1.2.0'
     compileOnly 'androidx.media3:media3-exoplayer-ima:1.2.0'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.10.3'
