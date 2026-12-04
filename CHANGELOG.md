@@ -1,3 +1,5 @@
+## [5.1.1](https://github.com/newrelic/video-agent-android/compare/v5.1.0...v5.1.1) (2026-12-04)
+- **Bug fix: support minSdkVersion 21 for Core, ExoPlayer, IMA and MediaTailor trackers**
 ## [5.1.0](https://github.com/newrelic/video-agent-android/compare/v5.0.2...v5.1.0) (2026-11-17)
 
 ### New features
