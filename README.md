@@ -57,19 +57,19 @@ Add the dependencies inside your app's `build.gradle`:
 ```groovy
 dependencies {
     // Required: Core library
-    implementation 'com.github.newrelic.video-agent-android:NewRelicVideoCore:v5.0.0'
+    implementation 'com.github.newrelic.video-agent-android:NewRelicVideoCore:v5.1.1'
 
     // ExoPlayer (Media3) tracker — choose one player tracker
-    implementation 'com.github.newrelic.video-agent-android:NRExoPlayerTracker:v5.0.0'
+    implementation 'com.github.newrelic.video-agent-android:NRExoPlayerTracker:v5.1.1'
 
     // THEOplayer (Dolby OptiView) tracker — alternative to NRExoPlayerTracker
-    implementation 'com.github.newrelic.video-agent-android:NRTHEOPlayerTracker:v5.0.0'
+    implementation 'com.github.newrelic.video-agent-android:NRTHEOPlayerTracker:v5.1.1'
 
     // Google IMA ad tracker (optional — for client-side ad insertion, ExoPlayer only)
-    implementation 'com.github.newrelic.video-agent-android:NRIMATracker:v5.0.0'
+    implementation 'com.github.newrelic.video-agent-android:NRIMATracker:v5.1.1'
 
     // AWS MediaTailor ad tracker (optional — for server-side ad insertion / SSAI)
-    implementation 'com.github.newrelic.video-agent-android:NRMediaTailorTracker:v5.0.0'
+    implementation 'com.github.newrelic.video-agent-android:NRMediaTailorTracker:v5.1.1'
 }
 ```
 
