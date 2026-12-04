@@ -36,7 +36,7 @@ android {
 }
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.2.0'
-    implementation 'com.google.android.material:material:1.2.1'
+    implementation 'com.google.android.material:material:1.14.0'
     implementation project(path: ':NewRelicVideoCore')
     // media3-exoplayer is declared (not compileOnly) so it appears in the published POM.
     // On minSdk < 24 the host app's D8 needs AnalyticsListener / Player.Listener on the
